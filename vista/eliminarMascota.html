@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Eliminar Mascota - Supreme Vet Care</title>
+    <link rel="stylesheet" href="css/busquedaeliminar.css">
+    <script src="https://kit.fontawesome.com/3697b8634a.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <!-- ENCABEZADO -->
+    <header class="encabezado">
+        <div class="contenedor-logo">
+            <img src="imagenes/logo1.png" alt="Logo Supreme Vet Care" class="logo">
+            <h1>Gestión Veterinaria</h1>
+        </div>
+    </header>
+
+    <!-- BARRA DE NAVEGACIÓN -->
+    <nav class="barra-navegacion">
+        <ul>
+            <li><a href="perfilRecep.html"><i class="fas fa-home"></i> Inicio</a></li>
+            <li><a href="iniciarSesion.html"><i class="fas fa-sign-out-alt"></i> Cerrar sesión</a></li>
+        </ul>
+    </nav>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="contenido">
+        <div class="contenedor-eliminar">
+            <div class="icono-eliminar">
+                <i class="fas fa-exclamation-triangle"></i>
+            </div>
+            
+            <div class="advertencia">
+                ⚠️ <strong>ADVERTENCIA:</strong> Esta acción no se puede deshacer
+            </div>
+            
+            <h2>Eliminar Mascota</h2>
+            <form method="GET" action="../control/eliminarMascota.php">
+                <label for="id_mascota">ID de la mascota a eliminar:</label>
+                <input type="text" id="id_mascota" name="id_mascota" placeholder="Ejemplo: MASC-25001" required>
+                
+                <input type="submit" value="Buscar Mascota para Eliminar">
+            </form>
+            
+            <a href="consultarMas.php" class="btn-volver-eliminar">
+                <i class="fas fa-arrow-left"></i> Volver a la lista de Mascotas
+            </a>
+        </div>
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer>
+        <table class="tabla-pie">
+            <tr>
+                <td class="columna-contacto">
+                    <center>
+                        <p>VetCare <i class="far fa-copyright"></i>2025 . BitNova</p>
+                        <p>
+                            <strong><i class="fas fa-map-marker-alt"></i></strong>
+                            Calle Madrugada 206, Benito Juárez, 57000, Cdad. Nezahualcóyotl, Mex.
+                        </p>
+                        <i class="fas fa-phone"></i> 55 8226 0659<br>    
+                    </center>
+                </td>
+            </tr>
+        </table>
+    </footer>
+</body>
+</html>

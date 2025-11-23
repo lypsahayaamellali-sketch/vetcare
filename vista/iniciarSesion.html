@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Iniciar Sesión</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/estilos_inicio.css">
+</head>
+<body>
+
+  <!-- ENCABEZADO -->
+  <header class="encabezado">
+    <div class="encabezado_fondooscuro">
+      <a href="index.php" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 10px;">
+        <img src="imagenes/logo2.png" alt="Logo">
+        <h1>VetCare</h1>
+      </a>
+    </div>
+  </header>
+
+  <!-- FORMULARIO -->
+  <main class="contenedor-principal">
+    <div class="formulario-login">
+      <h2>Inicia sesión</h2><br>
+
+      <form action="inicio.php" method="POST" class="formulario">
+        <div class="campo">
+          <i class="fa-solid fa-user"></i>
+          <input type="text" name="usuario" placeholder="Usuario" required>
+        </div>
+
+        <div class="campo">
+          <i class="fa-solid fa-lock"></i>
+          <input type="password" name="contraseña" placeholder="Contraseña" required>
+        </div>
+
+        <input type="submit" value="Iniciar Sesión" class="btn confirmar">
+      </form>
+    </div>
+  </main>
+</body>
+</html>

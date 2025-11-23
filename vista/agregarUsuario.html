@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestión Veterinaria Supreme Vet Care</title>
+  <link rel="stylesheet" href="css/formNvoCte.css">
+  <link rel="stylesheet" href="css/estilos_index.css">
+  <script src="https://kit.fontawesome.com/3697b8634a.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <!-- ENCABEZADO -->
+  <header class="encabezado">
+    <div class="contenedor-logo">
+      <img src="imagenes/logo1.png" alt="Logo Supreme Vet Care" class="logo">
+      <h1>Gestión Veterinaria</h1>
+    </div>
+  </header>
+
+  <!-- BARRA DE NAVEGACIÓN -->
+  <nav class="barra-navegacion">
+    <ul>
+      <li><a href="perfilAdmin.html"><i class="fas fa-home"></i> Inicio</a></li>
+      <li><a href="iniciarSesion.html"><i class="fas fa-sign-out-alt"></i> Cerrar sesión</a></li>
+    </ul>
+  </nav>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <div class="contenedor">
+    <h2>Registrar Nuevo Usuario</h2>
+    <form method="post" action="../control/agregarUser.php" class="formulario-columnas">
+      <!-- CONTENEDOR DE LAS DOS COLUMNAS -->
+      <div class="contenedor-columnas">
+        <!-- COLUMNA IZQUIERDA -->
+        <div class="columna-izquierda">
+          <div class="grupo-formulario">
+            <label for="usuario">Nombre de Usuario:</label>
+            <input type="text" id="usuario" name="usuario" placeholder="Ej: juan.perez" required>
+          </div>
+          
+          <div class="grupo-formulario">
+            <label for="contrasena">Contraseña:</label>
+            <input type="password" id="contrasena" name="contrasena" placeholder="Ingrese contraseña" required>
+          </div>
+          
+          <div class="grupo-formulario">
+            <label for="confirmar_contrasena">Confirmar Contraseña:</label>
+            <input type="password" id="confirmar_contrasena" name="confirmar_contrasena" placeholder="Confirme la contraseña" required>
+          </div>
+
+          <div class="grupo-formulario">
+            <label for="nombre_completo">Nombre Completo:</label>
+            <input type="text" id="nombre_completo" name="nombre_completo" placeholder="Nombre completo del empleado" required>
+          </div>
+        </div>
+        
+        <!-- COLUMNA DERECHA -->
+        <div class="columna-derecha">
+          <div class="grupo-formulario">
+            <label for="tipo_usuario">Tipo de Usuario:</label>
+            <select id="tipo_usuario" name="tipo_usuario" required>
+              <option value="">Seleccione tipo de usuario</option>
+              <option value="Administrador">Administrador</option>
+              <option value="Veterinario">Veterinario</option>
+              <option value="Recepcionista">Recepcionista</option>
+              <option value="Gerente">Gerente</option>
+            </select>
+          </div>
+          
+          <div class="grupo-formulario">
+            <label for="id_empleado">ID Empleado:</label>
+            <input type="text" id="id_empleado" name="id_empleado" placeholder"" required>
+          </div>
+          
+          <div class="grupo-formulario">
+            <label for="activo">Estado del Usuario:</label>
+            <select id="activo" name="activo" required>
+              <option value="1">Activo</option>
+              <option value="0">Inactivo</option>
+            </select>
+          </div>
+
+          <div class="grupo-formulario">
+            <label for="observaciones">Observaciones:</label>
+            <textarea id="observaciones" name="observaciones" placeholder="Notas adicionales sobre el usuario" rows="3"></textarea>
+          </div>
+        </div>
+      </div>
+      
+      <!-- BOTONES ABAJO DE LAS COLUMNAS -->
+      <div class="contenedor-botones">
+        <input type="submit" name="registro" value="Registrar Usuario" class="btn btn-registrar">
+        <a href="consultarUser.php" class="btn btn-cancelar">Cancelar</a>
+      </div>
+    </form>
+  </div>
+
+  <!-- PIE DE PÁGINA -->
+    <footer>
+    <table class="tabla-pie">
+      <tr>
+        <td class="columna-contacto">
+          <center>
+            <p>VetCare <i class="far fa-copyright"></i>2025 . Team Nova</p>
+            <p>
+              <strong><i class="fas fa-map-marker-alt"></i></strong>
+              C. La Ardilla 123, Benito Juárez, 57000, Cdad. Nezahualcóyotl, Méx
+            </p>
+            <i class="fas fa-phone"></i> 55 8226 0659<br>    
+          </center>
+        </td>
+      </tr>
+    </table>
+  </footer>
+
+  <script>
+    // Validación de contraseñas coincidentes
+    document.querySelector('form').addEventListener('submit', function(e) {
+      const contrasena = document.getElementById('contrasena').value;
+      const confirmarContrasena = document.getElementById('confirmar_contrasena').value;
+      
+      if (contrasena !== confirmarContrasena) {
+        e.preventDefault();
+        alert('Las contraseñas no coinciden. Por favor, verifique.');
+        document.getElementById('contrasena').focus();
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestión Veterinaria Supreme Vet Care</title>
+  <link rel="stylesheet" href="css/formNvoCte.css">
+  <link rel="stylesheet" href="css/estilos_index.css">
+  <script src="https://kit.fontawesome.com/3697b8634a.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <!-- ENCABEZADO -->
+  <header class="encabezado">
+    <div class="contenedor-logo">
+      <img src="imagenes/logo1.png" alt="Logo Supreme Vet Care" class="logo">
+      <h1>Gestión Veterinaria</h1>
+    </div>
+  </header>
+
+  <!-- BARRA DE NAVEGACIÓN -->
+  <nav class="barra-navegacion">
+    <ul>
+      <li><a href="perfilAdmin.html"><i class="fas fa-home"></i> Inicio</a></li>
+      <li><a href="iniciarSesion.html"><i class="fas fa-sign-out-alt"></i> Cerrar sesión</a></li>
+    </ul>
+  </nav>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <div class="contenedor">
+    <h2>Registrar Nuevo Producto</h2>
+    <form method="post" action="../control/agregarProducto.php" class="formulario-columnas">
+      <!-- CONTENEDOR DE LAS DOS COLUMNAS -->
+      <div class="contenedor-columnas">
+        <!-- COLUMNA IZQUIERDA -->
+        <div class="columna-izquierda">
+          <div class="grupo-formulario">
+            <label for="nombre">Nombre del Producto:</label>
+            <input type="text" id="nombre" name="nombre" placeholder="Ej: Shampoo Antipulgas, Alimento Premium" required>
+          </div>
+          
+          <div class="grupo-formulario">
+            <label for="categoria">Categoría:</label>
+            <select id="categoria" name="categoria" required>
+              <option value="">Seleccione una categoría</option>
+              <option value="Alimentos">Alimentos</option>
+              <option value="Medicamentos">Medicamentos</option>
+              <option value="Higiene">Higiene</option>
+              <option value="Accesorios">Accesorios</option>
+              <option value="Juguetes">Juguetes</option>
+              <option value="Vacunas">Vacunas</option>
+              <option value="Snacks">Snacks</option>
+              <option value="Camas">Camas</option>
+              <option value="Transporte">Transporte</option>
+              <option value="Otros">Otros</option>
+            </select>
+          </div>
+          
+          <div class="grupo-formulario">
+            <label for="precio">Precio ($):</label>
+            <input type="number" id="precio" name="precio" step="0.01" min="0.01" max="10000" placeholder="0.00" required>
+          </div>
+        </div>
+        
+        <!-- COLUMNA DERECHA -->
+        <div class="columna-derecha">
+          <div class="grupo-formulario">
+            <label for="stock">Stock (unidades):</label>
+            <input type="number" id="stock" name="stock" min="0" max="1000" placeholder="0" required>
+          </div>
+          
+          <div class="grupo-formulario">
+            <label for="descripcion">Descripción del Producto:</label>
+            <textarea id="descripcion" name="descripcion" placeholder="Descripción detallada del producto, características, beneficios..." rows="4" required></textarea>
+          </div>
+        </div>
+      </div>
+      
+      <!-- BOTONES ABAJO DE LAS COLUMNAS -->
+      <div class="contenedor-botones">
+        <input type="submit" name="registro" value="Registrar Producto" class="btn btn-registrar">
+        <a href="consultarPro.php" class="btn btn-cancelar">Cancelar</a>
+      </div>
+    </form>
+  </div>
+
+    <!-- PIE DE PÁGINA -->
+    <footer>
+    <table class="tabla-pie">
+      <tr>
+        <td class="columna-contacto">
+          <center>
+            <p>VetCare <i class="far fa-copyright"></i>2025 . Team Nova</p>
+            <p>
+              <strong><i class="fas fa-map-marker-alt"></i></strong>
+              C. La Ardilla 123, Benito Juárez, 57000, Cdad. Nezahualcóyotl, Méx
+            </p>
+            <i class="fas fa-phone"></i> 55 8226 0659<br>    
+          </center>
+        </td>
+      </tr>
+    </table>
+  </footer>
+
+  <script>
+    // Validación de precio positivo
+    document.querySelector('form').addEventListener('submit', function(e) {
+      const precio = document.getElementById('precio').value;
+      const stock = document.getElementById('stock').value;
+      
+      if (precio <= 0) {
+        e.preventDefault();
+        alert('El precio debe ser mayor a $0.00');
+        document.getElementById('precio').focus();
+      }
+      
+      if (stock < 0) {
+        e.preventDefault();
+        alert('El stock no puede ser negativo');
+        document.getElementById('stock').focus();
+      }
+    });
+  </script>
+</body>
+</html>

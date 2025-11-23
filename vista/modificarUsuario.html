@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buscar Usuario - Supreme Vet Care</title>
+  <link rel="stylesheet" href="css/busqueda.css">
+  <link rel="stylesheet" href="css/estilos_index.css">
+  
+  <script src="https://kit.fontawesome.com/3697b8634a.js" crossorigin="anonymous"></script>
+  
+</head>
+<body>
+  <!-- ENCABEZADO -->
+  <header class="encabezado">
+    <div class="contenedor-logo">
+      <img src="imagenes/logo1.png" alt="Logo Supreme Vet Care" class="logo">
+      <h1>Gestión Veterinaria</h1>
+    </div>
+  </header>
+
+  <!-- BARRA DE NAVEGACIÓN -->
+  <nav class="barra-navegacion">
+    <ul>
+      <li><a href="perfilRecep.html"><i class="fas fa-home"></i> Inicio</a></li>
+      <li><a href="iniciarSesion.html"><i class="fas fa-sign-out-alt"></i> Cerrar sesión</a></li>
+    </ul>
+  </nav>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="contenido">
+    <div class="contenedor-busqueda">
+      <h2>Buscar Usuario para Modificar</h2>
+      <form method="GET" action="../control/modificarUsuario.php">
+        <label for="id">ID del Usuario:</label>
+        <input type="text" id="id" name="id"  required>
+        
+        <input type="submit" value="Buscar Usuario">
+      </form>
+      
+      <a href="consultarUser.php" class="btn-volver">
+        <i class="fas fa-arrow-left"></i> Volver a la lista de Usuarios
+      </a>
+    </div>
+  </main>
+
+  <!-- PIE DE PÁGINA -->
+  <!-- PIE DE PÁGINA -->
+ <footer>
+    <table class="tabla-pie">
+      <tr>
+        <td class="columna-contacto">
+          <center>
+            <p>VetCare <i class="far fa-copyright"></i>2025 . Team Nova</p>
+            <p>
+              <strong><i class="fas fa-map-marker-alt"></i></strong>
+              C. La Ardilla 123, Benito Juárez, 57000, Cdad. Nezahualcóyotl, Méx
+            </p>
+            <i class="fas fa-phone"></i> 55 8226 0659<br>    
+          </center>
+        </td>
+      </tr>
+    </table>
+  </footer>

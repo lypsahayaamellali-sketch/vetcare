@@ -1,0 +1,139 @@
+/* RESET GENERAL */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* BASE */
+html, body {
+  overflow-x: hidden;
+  width: 100%;
+  font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #e9f1f8; /* Fondo celeste pastel */
+  color: #f0ecec;
+}
+
+/* ENCABEZADO */
+.encabezado {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #4983c1; /* mismo color que el fondo del logo */
+  padding: 0.8rem 2rem;
+  border-bottom: 3px solid #3674B5; /* línea azul oscuro para contraste */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* CONTENEDOR DEL LOGO Y TÍTULO */
+.contenedor-logo {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* LOGO */
+.logo {
+  height: auto;
+  width: auto; /* mantiene su tamaño original */
+  max-height: 130px; /* límite máximo opcional */
+  border: none;
+}
+
+/* CONTENEDOR PRINCIPAL */
+.contenedor-principal {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(100vh - 150px); /* ocupa todo el alto menos el header */
+  padding: 2rem;
+}
+
+/* FORMULARIO LOGIN */
+.formulario-login {
+  background-color: #ffffff;
+  border-radius: 20px;
+  padding: 3rem 2.5rem;
+  width: 100%;
+  max-width: 400px;
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.15);
+  position: relative;
+  text-align: center;
+  color: #333;
+  animation: fadeIn 0.6s ease-in-out;
+}
+
+/* ANIMACIÓN SUAVE */
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* TÍTULO DEL FORMULARIO */
+.formulario-login h2 {
+  color: #3674B5;
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+/* SELECT */
+select {
+  width: 100%;
+  padding: 0.8rem;
+  border-radius: 8px;
+  border: 1px solid #c9d8e3;
+  margin-bottom: 1rem;
+  font-size: 1rem;
+  color: #333;
+  outline: none;
+  transition: border 0.3s;
+}
+select:focus {
+  border-color: #4983c1;
+}
+
+/* CAMPOS DE ENTRADA */
+.campo {
+  position: relative;
+  margin-bottom: 1.2rem;
+}
+
+.campo i {
+  position: absolute;
+  top: 50%;
+  left: 10px;
+  transform: translateY(-50%);
+  color: #4983c1;
+}
+
+.campo input {
+  width: 100%;
+  padding: 0.8rem 0.8rem 0.8rem 2.5rem;
+  border-radius: 8px;
+  border: 1px solid #c9d8e3;
+  font-size: 1rem;
+  color: #333;
+  outline: none;
+  transition: border 0.3s;
+}
+.campo input:focus {
+  border-color: #4983c1;
+}
+
+/* BOTÓN */
+.btn.confirmar {
+  width: 100%;
+  background-color: #4983c1;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 0.9rem;
+  font-size: 1rem;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.3s, transform 0.2s;
+}
+.btn.confirmar:hover {
+  background-color: #3674B5;
+  transform: scale(1.03);
+}
